@@ -1,0 +1,719 @@
+{
+  "version": 1,
+  "title": "404号机房夜间守则",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "entryNodeId": "menu",
+  "initialState": {
+    "trust": 0,
+    "clue_log": false,
+    "item_usb": false,
+    "rule_broken": 0
+  },
+  "variables": {
+    "trust": "和张志达的默契；对暗号与取 U 盘增加，静音扣手机减少。",
+    "clue_log": "是否取得 04 号工位的异常监控日志。",
+    "item_usb": "是否拿到张志达藏在键盘下的加密 U 盘。",
+    "rule_broken": "冒险查看 04 号机所记的违规数，用于加强异常气氛。"
+  },
+  "assets": {
+    "cam": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/imported/output-3.png"
+      }
+    },
+    "night-bgm": {
+      "type": "audio",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/audio/404-night-loop.ogg"
+      }
+    },
+    "img-00": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_00.webp"
+      }
+    },
+    "img-01": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_01.webp"
+      }
+    },
+    "img-03": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_03.webp"
+      }
+    },
+    "img-05": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_05.webp"
+      }
+    },
+    "img-06": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_06.webp"
+      }
+    },
+    "img-07": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_07.webp"
+      }
+    },
+    "img-08": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_08.webp"
+      }
+    },
+    "img-09": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_09.webp"
+      }
+    },
+    "img-10": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_10.webp"
+      }
+    },
+    "img-11": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_11.webp"
+      }
+    },
+    "img-02a": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_02A.webp"
+      }
+    },
+    "img-02b": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_02B.webp"
+      }
+    },
+    "img-04": {
+      "type": "image",
+      "source": {
+        "kind": "workspace",
+        "path": "assets/visuals/IMG_04.webp"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "menu",
+      "title": "主菜单 · 404号机房夜间守则",
+      "source": {
+        "html": "nodes/menu/index.html",
+        "css": "nodes/menu/style.css",
+        "javascript": "nodes/menu/node.js"
+      },
+      "assets": [
+        "img-00",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "check-in",
+          "label": "开始值守"
+        },
+        {
+          "id": "archive",
+          "label": "结局档案",
+          "role": "navigation"
+        }
+      ]
+    },
+    {
+      "id": "n0",
+      "title": "N0 · 机箱里的呼吸",
+      "source": {
+        "html": "nodes/n0/index.html",
+        "css": "nodes/n0/style.css",
+        "javascript": "nodes/n0/node.js"
+      },
+      "assets": [
+        "img-01",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "verified",
+          "label": "核对暗号"
+        },
+        {
+          "id": "silenced",
+          "label": "静音扣下手机"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "title": "N1 · 撞门声与 04 号工位",
+      "source": {
+        "html": "nodes/n1/index.html",
+        "css": "nodes/n1/style.css",
+        "javascript": "nodes/n1/node.js"
+      },
+      "assets": [
+        "img-03",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "counted",
+          "label": "闭眼默数"
+        },
+        {
+          "id": "checked-camera",
+          "label": "查阅 04 号监控"
+        },
+        {
+          "id": "looked-at-door",
+          "label": "靠近门玻璃"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "title": "N2 · 门缝纸条与键盘下的异物",
+      "source": {
+        "html": "nodes/n2/index.html",
+        "css": "nodes/n2/style.css",
+        "javascript": "nodes/n2/node.js"
+      },
+      "assets": [
+        "img-05",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "usb-taken",
+          "label": "掀开键盘，取走 U 盘"
+        },
+        {
+          "id": "waited",
+          "label": "留守主控台"
+        },
+        {
+          "id": "window-escape",
+          "label": "从高窗翻出去"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "title": "N3 · 凌晨 3:33 的双重暗号",
+      "source": {
+        "html": "nodes/n3/index.html",
+        "css": "nodes/n3/style.css",
+        "javascript": "nodes/n3/node.js"
+      },
+      "assets": [
+        "img-06",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "overwritten",
+          "label": "确认覆盖旧版本"
+        },
+        {
+          "id": "powered-off",
+          "label": "拔电源并拉下总闸"
+        },
+        {
+          "id": "interrupted",
+          "label": "成功中止终端",
+          "when": "拔网线时信任值至少为 1。"
+        },
+        {
+          "id": "timed-out",
+          "label": "系统自动覆盖",
+          "when": "倒计时归零，或信任不足时中止失败。"
+        },
+        {
+          "id": "rolled-back",
+          "label": "执行物理回滚",
+          "when": "拥有日志与 U 盘、信任值至少为 2，且输入一次正确暗号。"
+        }
+      ]
+    },
+    {
+      "id": "ed1",
+      "title": "ED1 · 旧版本已覆盖",
+      "source": {
+        "html": "nodes/ed1/index.html",
+        "css": "nodes/ed1/style.css",
+        "javascript": "nodes/ed1/node.js"
+      },
+      "assets": [
+        "img-07",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "archive",
+          "label": "结局档案",
+          "role": "navigation"
+        },
+        {
+          "id": "home",
+          "label": "主菜单",
+          "role": "navigation"
+        }
+      ]
+    },
+    {
+      "id": "ed2",
+      "title": "ED2 · 3D 网格里的求救",
+      "source": {
+        "html": "nodes/ed2/index.html",
+        "css": "nodes/ed2/style.css",
+        "javascript": "nodes/ed2/node.js"
+      },
+      "assets": [
+        "img-08",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "archive",
+          "label": "结局档案",
+          "role": "navigation"
+        },
+        {
+          "id": "home",
+          "label": "主菜单",
+          "role": "navigation"
+        }
+      ]
+    },
+    {
+      "id": "ed3",
+      "title": "ED3 · 机箱里的 1%",
+      "source": {
+        "html": "nodes/ed3/index.html",
+        "css": "nodes/ed3/style.css",
+        "javascript": "nodes/ed3/node.js"
+      },
+      "assets": [
+        "img-09",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "archive",
+          "label": "结局档案",
+          "role": "navigation"
+        },
+        {
+          "id": "home",
+          "label": "主菜单",
+          "role": "navigation"
+        }
+      ]
+    },
+    {
+      "id": "ed4",
+      "title": "ED4 · 凌晨四点的“张志达”",
+      "source": {
+        "html": "nodes/ed4/index.html",
+        "css": "nodes/ed4/style.css",
+        "javascript": "nodes/ed4/node.js"
+      },
+      "assets": [
+        "img-10",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "archive",
+          "label": "结局档案",
+          "role": "navigation"
+        },
+        {
+          "id": "home",
+          "label": "主菜单",
+          "role": "navigation"
+        }
+      ]
+    },
+    {
+      "id": "ed5",
+      "title": "ED5 · 第 0 条守则：屏幕之外",
+      "source": {
+        "html": "nodes/ed5/index.html",
+        "css": "nodes/ed5/style.css",
+        "javascript": "nodes/ed5/node.js"
+      },
+      "assets": [
+        "img-11",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "archive",
+          "label": "结局档案",
+          "role": "navigation"
+        },
+        {
+          "id": "home",
+          "label": "主菜单",
+          "role": "navigation"
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "结局档案",
+      "source": {
+        "html": "nodes/archive/index.html",
+        "css": "nodes/archive/style.css",
+        "javascript": "nodes/archive/node.js"
+      },
+      "assets": [
+        "cam",
+        "night-bgm"
+      ],
+      "signals": []
+    },
+    {
+      "id": "n0-reflection",
+      "title": "N0-A · 黑屏里的咧嘴倒影",
+      "source": {
+        "html": "nodes/n0-reflection/index.html",
+        "css": "nodes/n0-reflection/style.css",
+        "javascript": "nodes/n0-reflection/node.js"
+      },
+      "assets": [
+        "img-02a",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "next",
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "id": "n0-phone",
+      "title": "N0-B · 息屏后的手指",
+      "source": {
+        "html": "nodes/n0-phone/index.html",
+        "css": "nodes/n0-phone/style.css",
+        "javascript": "nodes/n0-phone/node.js"
+      },
+      "assets": [
+        "img-02b",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "next",
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "id": "n1-monitor",
+      "title": "N1-B · 04 号监控里的自己",
+      "source": {
+        "html": "nodes/n1-monitor/index.html",
+        "css": "nodes/n1-monitor/style.css",
+        "javascript": "nodes/n1-monitor/node.js"
+      },
+      "assets": [
+        "img-04",
+        "night-bgm"
+      ],
+      "signals": [
+        {
+          "id": "next",
+          "label": "Next"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "menu-check-in",
+      "source": {
+        "nodeId": "menu",
+        "signal": "check-in"
+      },
+      "targetNodeId": "n0",
+      "mode": "replace"
+    },
+    {
+      "id": "menu-archive",
+      "source": {
+        "nodeId": "menu",
+        "signal": "archive"
+      },
+      "targetNodeId": "archive",
+      "mode": "push"
+    },
+    {
+      "id": "n0-verified",
+      "source": {
+        "nodeId": "n0",
+        "signal": "verified"
+      },
+      "targetNodeId": "n0-reflection",
+      "mode": "replace"
+    },
+    {
+      "id": "n0-silenced",
+      "source": {
+        "nodeId": "n0",
+        "signal": "silenced"
+      },
+      "targetNodeId": "n0-phone",
+      "mode": "replace"
+    },
+    {
+      "id": "n1-counted",
+      "source": {
+        "nodeId": "n1",
+        "signal": "counted"
+      },
+      "targetNodeId": "n2",
+      "mode": "replace"
+    },
+    {
+      "id": "n1-checked-camera",
+      "source": {
+        "nodeId": "n1",
+        "signal": "checked-camera"
+      },
+      "targetNodeId": "n1-monitor",
+      "mode": "replace"
+    },
+    {
+      "id": "n1-looked-at-door",
+      "source": {
+        "nodeId": "n1",
+        "signal": "looked-at-door"
+      },
+      "targetNodeId": "ed3",
+      "mode": "replace"
+    },
+    {
+      "id": "n2-usb-taken",
+      "source": {
+        "nodeId": "n2",
+        "signal": "usb-taken"
+      },
+      "targetNodeId": "n3",
+      "mode": "replace"
+    },
+    {
+      "id": "n2-waited",
+      "source": {
+        "nodeId": "n2",
+        "signal": "waited"
+      },
+      "targetNodeId": "n3",
+      "mode": "replace"
+    },
+    {
+      "id": "n2-window-escape",
+      "source": {
+        "nodeId": "n2",
+        "signal": "window-escape"
+      },
+      "targetNodeId": "ed2",
+      "mode": "replace"
+    },
+    {
+      "id": "n3-overwritten",
+      "source": {
+        "nodeId": "n3",
+        "signal": "overwritten"
+      },
+      "targetNodeId": "ed1",
+      "mode": "replace"
+    },
+    {
+      "id": "n3-powered-off",
+      "source": {
+        "nodeId": "n3",
+        "signal": "powered-off"
+      },
+      "targetNodeId": "ed3",
+      "mode": "replace"
+    },
+    {
+      "id": "n3-interrupted",
+      "source": {
+        "nodeId": "n3",
+        "signal": "interrupted"
+      },
+      "targetNodeId": "ed4",
+      "mode": "replace"
+    },
+    {
+      "id": "n3-timed-out",
+      "source": {
+        "nodeId": "n3",
+        "signal": "timed-out"
+      },
+      "targetNodeId": "ed1",
+      "mode": "replace"
+    },
+    {
+      "id": "n3-rolled-back",
+      "source": {
+        "nodeId": "n3",
+        "signal": "rolled-back"
+      },
+      "targetNodeId": "ed5",
+      "mode": "replace"
+    },
+    {
+      "id": "ed1-archive",
+      "source": {
+        "nodeId": "ed1",
+        "signal": "archive"
+      },
+      "targetNodeId": "archive",
+      "mode": "push"
+    },
+    {
+      "id": "ed2-archive",
+      "source": {
+        "nodeId": "ed2",
+        "signal": "archive"
+      },
+      "targetNodeId": "archive",
+      "mode": "push"
+    },
+    {
+      "id": "ed3-archive",
+      "source": {
+        "nodeId": "ed3",
+        "signal": "archive"
+      },
+      "targetNodeId": "archive",
+      "mode": "push"
+    },
+    {
+      "id": "ed4-archive",
+      "source": {
+        "nodeId": "ed4",
+        "signal": "archive"
+      },
+      "targetNodeId": "archive",
+      "mode": "push"
+    },
+    {
+      "id": "ed5-archive",
+      "source": {
+        "nodeId": "ed5",
+        "signal": "archive"
+      },
+      "targetNodeId": "archive",
+      "mode": "push"
+    },
+    {
+      "id": "ed1-home",
+      "source": {
+        "nodeId": "ed1",
+        "signal": "home"
+      },
+      "targetNodeId": "menu",
+      "mode": "replace"
+    },
+    {
+      "id": "ed2-home",
+      "source": {
+        "nodeId": "ed2",
+        "signal": "home"
+      },
+      "targetNodeId": "menu",
+      "mode": "replace"
+    },
+    {
+      "id": "ed3-home",
+      "source": {
+        "nodeId": "ed3",
+        "signal": "home"
+      },
+      "targetNodeId": "menu",
+      "mode": "replace"
+    },
+    {
+      "id": "ed4-home",
+      "source": {
+        "nodeId": "ed4",
+        "signal": "home"
+      },
+      "targetNodeId": "menu",
+      "mode": "replace"
+    },
+    {
+      "id": "ed5-home",
+      "source": {
+        "nodeId": "ed5",
+        "signal": "home"
+      },
+      "targetNodeId": "menu",
+      "mode": "replace"
+    },
+    {
+      "id": "n0-reflection-next",
+      "source": {
+        "nodeId": "n0-reflection",
+        "signal": "next"
+      },
+      "targetNodeId": "n1",
+      "mode": "replace"
+    },
+    {
+      "id": "n0-phone-next",
+      "source": {
+        "nodeId": "n0-phone",
+        "signal": "next"
+      },
+      "targetNodeId": "n1",
+      "mode": "replace"
+    },
+    {
+      "id": "n1-monitor-next",
+      "source": {
+        "nodeId": "n1-monitor",
+        "signal": "next"
+      },
+      "targetNodeId": "n2",
+      "mode": "replace"
+    }
+  ]
+}
