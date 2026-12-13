@@ -1,5 +1,5 @@
 import { showBackdrop } from '../style/components.js';
-import { canRollback, chapters, endings, logs, passphrase, rules } from '../night-script.js';
+import { canRollback, chapters, endings, logs, passphrase, rules, storyDate } from '../night-script.js';
 import { sceneAudio } from './night-audio.js';
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -74,11 +74,11 @@ export function mountNight(context, id) {
   function menu() {
     const count = Object.keys(endings).filter((id) => Object.hasOwn(completed(), id)).length;
     return shell(`<div class="night-menu">
-      ${camera('CAM 00 / 02:47', 'LIVE FEED')}
+      ${camera(`CAM 00 / ${storyDate} 02:47`, 'LIVE FEED')}
       <section class="menu-copy">
         <p class="night-kicker"><span>01</span> 私密档案 / 异常留守记录</p>
         <h1 class="main-heading"><span class="main-number">404<span></span></span><span class="main-title">号机房夜间守则</span></h1>
-        <p class="menu-note">凌晨 02:47，渲染停在 99%。<br>你是今晚唯一的留守人员。</p>
+        <p class="menu-note">${storyDate} 凌晨 02:47，渲染停在 99%。<br>你是这一夜唯一的留守人员。</p>
         <div class="menu-actions">
           ${button('begin', `开始值守 ${forward}`, 'primary')}
           ${context.session.hasSave() ? button('resume', '继续值守', 'secondary') : ''}
@@ -134,7 +134,7 @@ export function mountNight(context, id) {
       </section>
       <div class="night-side">${evidence(info)}</div>
       <span class="whisper" aria-hidden="true">别回头</span>
-      </div>`, `${escape(chapter.time)}　/　${phase === 'live' ? '数字键 1–4 可选择' : '杨少羽 · 当班'}`,
+      </div>`, `${escape(storyDate)} ${escape(chapter.time)}　/　${phase === 'live' ? '数字键 1–4 可选择' : '杨少羽 · 当班'}`,
       `${state.clue_log && !hardLock ? button('logs', '监控日志') : ''}${state.item_usb && !hardLock ? button('usb', 'U 盘') : ''}${!hardLock ? button('rules', '夜间守则') : ''}`);
   }
 
@@ -164,7 +164,7 @@ export function mountNight(context, id) {
         const known = Object.hasOwn(seen, id);
         return `<button class="night-choice" type="button" data-record="${id}" ${known ? '' : 'disabled'}><kbd aria-hidden="true">${end.num}</kbd><span>${known ? escape(end.title) : '未解锁'}</span><span class="choice-arrow">${known ? '↗' : '·'}</span></button>`;
       }).join('')}</div>
-      <div class="night-actions">${button('back', '‹ 返回上一个画面', 'secondary')}</div></section></div>`, 'FILE INDEX　/　5 RECORDS');
+      <div class="night-actions">${button('back', '‹ 返回上一个画面', 'secondary')}</div></section></div>`, `${escape(storyDate)}　/　FILE INDEX　/　5 RECORDS`);
   }
 
   function render({ focusHeading = false } = {}) {
